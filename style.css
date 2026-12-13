@@ -12,6 +12,7 @@ body {
 header {
     position: sticky;
     top: 0;
+    z-index: 10;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -44,14 +45,6 @@ p { color: #cbd5e1; font-size: 1.2rem; }
 h2, h3 { color: #38bdf8; }
 header h2 { font-size: 1.3rem; }
 
-.avatar {
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid #38bdf8;
-}
-
 .btn {
     display: inline-block;
     margin-top: 20px;
@@ -65,6 +58,22 @@ header h2 { font-size: 1.3rem; }
 }
 
 .btn:hover { transform: translateY(-3px); }
+
+.card {
+    max-width: 350px;
+    margin: 20px auto 0;
+    padding: 25px;
+    border-radius: 12px;
+    background: #1e293b;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    background: #1e293b;
+}
+
+
 
 .skills {
     display: flex;
@@ -81,16 +90,67 @@ header h2 { font-size: 1.3rem; }
     background: #1e293b;
 }
 
-.card {
-    max-width: 350px;
-    margin: 20px auto 0;
-    padding: 25px;
-    border-radius: 12px;
-    background: #1e293b;
+.skills li, .card { transition: transform 0.3s; }
+.skills li:hover, .card:hover { transform: translateY(-6px); }
+
+.photo {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 35px;
+    animation: float 3s ease-in-out infinite;
 }
 
-footer {
-    padding: 20px;
-    text-align: center;
-    background: #1e293b;
+.photo::before,
+.photo::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: conic-gradient(#38bdf8, #a855f7, #ec4899, #38bdf8);
+    animation: spin 3s linear infinite;
+}
+
+.photo::after { filter: blur(25px); opacity: 0.8; }
+
+.photo img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #0f172a;
+    transition: transform 0.4s;
+}
+
+.photo:hover img { transform: scale(1.1); }
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s, transform 0.8s;
+}
+
+.reveal.show { opacity: 1; transform: translateY(0); }
+
+.whatsapp {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10;
+    padding: 14px 22px;
+    border-radius: 50px;
+    background: #25d366;
+    color: #0f172a;
+    font-weight: bold;
+    text-decoration: none;
+    animation: pulse 2s infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes float { 50% { transform: translateY(-12px); } }
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+    100% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
 }

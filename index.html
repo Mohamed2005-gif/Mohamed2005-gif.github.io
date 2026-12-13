@@ -6,6 +6,19 @@
     <title>Mohamed | Portfolio</title>
     <link rel="stylesheet" href="style.css">
 </head>
+<a class="whatsapp" href="https://wa.me/201203260543" target="_blank">WhatsApp</a>
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("show");
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll("section").forEach((section) => {
+        section.classList.add("reveal");
+        observer.observe(section);
+    });
+</script>
 <body>
 
     <header>
@@ -23,7 +36,9 @@
 
     <main>
         <section id="home">
-            <img class="avatar" src="me.jpg.jpg" alt="Mohamed">
+            <div class="photo">
+    <img src="me.jpg.jpg" alt="Mohamed">
+</div>
             <h1>Hello, I'm Mohamed</h1>
             <h3>Future Web Developer</h3>
             <p>I'm learning web development and building creative websites.</p>
